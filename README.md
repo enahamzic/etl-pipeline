@@ -100,18 +100,22 @@ source .venv/bin/activate  # On macOS/Linux
 
 2. **Install dependencies:**
 ```bash
-pip install pandas sqlalchemy psycopg2-binary requests
+pip install -r requirements.txt
 ```
 
-3. **Configure database and paths:**
-Edit `config/settings.py`:
+3. **Configure environment variables:**
+Create a `.env` file in the project root:
+```bash
+SLACK_WEBHOOK_URL=your_slack_webhook_url_here
+```
+
+4. **Configure database:**
+Edit `config/settings.py` if needed to update the database connection:
 ```python
-RAW_DATA_PATH = "data/raw"
 DB_URL = "postgresql://user:password@localhost:5432/database_name"
-SLACK_WEBHOOK_URL = "your_slack_webhook_url"
 ```
 
-4. **Ensure PostgreSQL is running:**
+5. **Ensure PostgreSQL is running:**
 ```bash
 # macOS with Homebrew
 brew services start postgresql
